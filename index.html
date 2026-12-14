@@ -156,55 +156,114 @@ footer{background:#111;color:#fff;padding:48px 7% 22px}.footgrid{display:grid;gr
     <h3 style="margin-top:28px">Product List</h3><div id="adminProducts" class="sub">সার্ভার থেকে পণ্যের তালিকা লোড হবে।</div>
   </div>
 </section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
+  const SUPABASE_URL = 'https://jldodzeoyzildbireteo.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_ss6T6SjYwihyamXR1dX2bw_4Rmay8SO';
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
   const checkout = document.getElementById('checkoutForm');
   const checkoutMessage = document.getElementById('checkoutMessage');
-  checkout.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(checkout).entries());
-    checkoutMessage.textContent = 'অর্ডার পাঠানো হচ্ছে...';
-    try {
-      const response = await fetch('/api/orders', {
-        method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify(data)
-      });
-      if (!response.ok) throw new Error('API unavailable');
-      const result = await response.json();
-      checkoutMessage.textContent = result.message || 'অর্ডার গ্রহণ করা হয়েছে।';
-      checkout.reset();
-    } catch (error) {
-      checkoutMessage.textContent = 'অর্ডার এখনো জমা হয়নি। লাইভ অর্ডার নিতে /api/orders backend চালু করতে হবে।';
-    }
-  });
-
   const login = document.getElementById('adminLogin');
   const adminMessage = document.getElementById('adminMessage');
+  const dashboard = document.getElementById('adminDashboard');
+
+  // CUSTOMER ORDER
+  checkout.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const data = Object.fromEntries(new FormData(checkout).entries());
+    checkoutMessage.textContent = 'অর্ডার জমা হচ্ছে...';
+
+    const { error } = await db.from('orders').insert({
+      customer_name: data.customer,
+      phone: data.phone,
+      address: data.address,
+      item: data.item,
+      payment_method: data.payment,
+      quantity: 1
+    });
+
+    if (error) {
+      checkoutMessage.textContent = 'অর্ডার জমা হয়নি: ' + error.message;
+      return;
+    }
+
+    checkoutMessage.textContent = 'অর্ডার সফলভাবে গ্রহণ করা হয়েছে!';
+    checkout.reset();
+  });
+
+  // ADMIN LOGIN
   login.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const credentials = Object.fromEntries(new FormData(login).entries());
-    adminMessage.textContent = 'নিরাপদ সার্ভারে যাচাই করা হচ্ছে...';
-    try {
-      const response = await fetch('/api/admin/login', {
-        method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify(credentials), credentials: 'include'
+
+    const data = Object.fromEntries(new FormData(login).entries());
+    adminMessage.textContent = 'লগইন হচ্ছে...';
+
+    const { data: authData, error } =
+      await db.auth.signInWithPassword({
+        email: data.email,
+        password: data.password
       });
-      if (!response.ok) throw new Error('Login failed');
-      const dashboard = await fetch('/api/admin/dashboard', {credentials:'include'});
-      if (!dashboard.ok) throw new Error('Dashboard unavailable');
-      const data = await dashboard.json();
-      document.getElementById('adminDashboard').style.display = 'block';
-      document.getElementById('statOrders').textContent = data.totalOrders ?? 0;
-      document.getElementById('statProducts').textContent = data.totalProducts ?? 0;
-      document.getElementById('statPending').textContent = data.pendingOrders ?? 0;
-      document.getElementById('statSales').textContent = '৳' + (data.totalSales ?? 0);
-      document.getElementById('adminOrders').textContent = JSON.stringify(data.orders ?? [], null, 2);
-      document.getElementById('adminProducts').textContent = JSON.stringify(data.products ?? [], null, 2);
-      adminMessage.textContent = 'Login successful.';
-    } catch (error) {
-      adminMessage.textContent = 'লগইন সার্ভার এখনো সংযুক্ত নয়। লাইভ করতে backend, database ও secure authentication প্রয়োজন।';
+
+    if (error) {
+      adminMessage.textContent = 'Login failed: ' + error.message;
+      return;
     }
+
+    const { data: profile, error: profileError } =
+      await db.from('profiles')
+        .select('role')
+        .eq('id', authData.user.id)
+        .single();
+
+    if (profileError || profile.role !== 'admin') {
+      await db.auth.signOut();
+      adminMessage.textContent = 'তোমার Admin permission নেই।';
+      return;
+    }
+
+    adminMessage.textContent = 'Admin Login Successful!';
+    dashboard.style.display = 'block';
+
+    await loadDashboard();
   });
+
+  // ADMIN DASHBOARD
+  async function loadDashboard() {
+    const { data: orders, error: orderError } =
+      await db.from('orders').select('*').order('created_at', {
+        ascending: false
+      });
+
+    const { data: products, error: productError } =
+      await db.from('products').select('*');
+
+    if (orderError || productError) {
+      adminMessage.textContent = 'Dashboard load হয়নি।';
+      return;
+    }
+
+    document.getElementById('statOrders').textContent = orders.length;
+    document.getElementById('statProducts').textContent = products.length;
+
+    document.getElementById('statPending').textContent =
+      orders.filter(o => o.status === 'Pending').length;
+
+    document.getElementById('statSales').textContent =
+      '৳' + orders.reduce((sum, o) => sum + Number(o.total_price || 0), 0);
+
+    document.getElementById('adminOrders').textContent =
+      JSON.stringify(orders, null, 2);
+
+    document.getElementById('adminProducts').textContent =
+      JSON.stringify(products, null, 2);
+  }
 })();
 </script>
 
