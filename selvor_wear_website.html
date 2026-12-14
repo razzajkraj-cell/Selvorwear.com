@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selvor Wear | Style Your Way</title>
+<style>
+:root{--ink:#171717;--muted:#777;--cream:#f7f5f0;--gold:#c9a45c;--line:#e8e4dc}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;color:var(--ink);background:#fff}
+a{text-decoration:none;color:inherit}.top{background:#171717;color:#fff;text-align:center;padding:9px;font-size:12px;letter-spacing:1.4px}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}.logo span{color:var(--gold)}
+nav{display:flex;gap:28px;font-size:13px;font-weight:700}nav a:hover{color:#b48a3c}
+.actions{display:flex;gap:16px;font-size:13px;font-weight:700}
+.hero{min-height:490px;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.12)),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:70px 9%;color:white}
+.hero-copy{max-width:520px}.eyebrow{color:#e0c17e;font-size:12px;letter-spacing:3px;font-weight:700}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.02;margin:18px 0}.hero p{color:#eee;line-height:1.7;max-width:430px}.btn{display:inline-block;background:var(--gold);color:#111;padding:15px 25px;margin-top:18px;font-size:12px;font-weight:800;letter-spacing:1px;border:0;cursor:pointer}.btn.dark{background:#171717;color:white}
+.section{padding:66px 7%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.section h2{font-size:30px;margin:8px 0}.sub{color:var(--muted);font-size:14px}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.cat{height:235px;position:relative;overflow:hidden;background:#ddd}.cat img{width:100%;height:100%;object-fit:cover;transition:.4s}.cat:hover img{transform:scale(1.06)}.cat:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72))}.cat span{position:absolute;z-index:1;bottom:18px;left:18px;color:#fff;font-size:19px;font-weight:800}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{min-width:0}.photo{height:290px;background:var(--cream);overflow:hidden;position:relative}.photo img{width:100%;height:100%;object-fit:cover;transition:.35s}.product:hover .photo img{transform:scale(1.04)}.tag{position:absolute;top:12px;left:12px;background:#fff;padding:7px 9px;font-size:10px;font-weight:800;letter-spacing:1px}.product h3{font-size:14px;margin:13px 0 6px}.price{font-weight:800;font-size:14px}.old{color:#999;text-decoration:line-through;font-weight:400;margin-left:7px}.order{display:block;text-align:center;border:1px solid #222;padding:11px;margin-top:12px;font-size:11px;font-weight:800;letter-spacing:1px}.order:hover{background:#171717;color:white}
+.banner{margin:0 7% 65px;background:#1c1c1c;color:#fff;padding:48px 6%;display:flex;align-items:center;justify-content:space-between;gap:25px}.banner h2{font-size:32px;margin:8px 0}.banner p{color:#ccc;line-height:1.6}
+footer{background:#111;color:#fff;padding:48px 7% 22px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.footgrid p,.footgrid a{color:#bbb;font-size:13px;line-height:1.9}.footgrid h3{font-size:13px;letter-spacing:1px}.copyright{border-top:1px solid #333;margin-top:35px;padding-top:18px;color:#888;font-size:11px}
+@media(max-width:800px){nav{display:none}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.photo{height:240px}.banner{flex-direction:column;align-items:flex-start}.footgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){header{padding:0 5%;height:65px}.logo{font-size:21px}.actions{gap:9px}.hero{min-height:430px;padding:45px 7%}.section{padding:48px 5%}.cat{height:175px}.photo{height:190px}.products{gap:12px}.section h2{font-size:25px}.footgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">FREE DELIVERY ON SELECTED ORDERS · NEW COLLECTION OUT NOW</div>
+<header>
+  <a class="logo" href="#">SELVOR <span>WEAR.</span></a>
+  <nav><a href="#home">HOME</a><a href="#collections">COLLECTIONS</a><a href="#all-jerseys">JERSEYS</a><a href="#winter">WINTER WEAR</a></nav>
+  <div class="actions"><a href="#products">SHOP</a><a href="#contact">CONTACT</a><a href="#admin">ADMIN</a></div>
+</header>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">NEW SEASON · NEW STYLE</div>
+    <h1>STYLE THAT<br>SETS YOU APART.</h1>
+    <p>Jerseys, three-piece collections and winter essentials — discover your everyday style with Selvor Wear.</p>
+    <a class="btn" href="#collections">EXPLORE COLLECTION</a>
+  </div>
+</section>
+<section class="section" id="collections">
+  <div class="section-head"><div><div class="eyebrow">SHOP BY CATEGORY</div><h2>Find Your Collection</h2><div class="sub">তোমার পছন্দের কালেকশন বেছে নাও</div></div></div>
+  <div class="categories">
+    <a class="cat" href="#all-jerseys"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80"><span>JERSEYS</span></a>
+    <a class="cat" href="#threepiece"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80"><span>THREE-PIECE</span></a>
+    <a class="cat" href="#winter"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80"><span>WINTER JACKETS</span></a>
+    <a class="cat" href="#winter"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80"><span>HOODIES</span></a>
+  </div>
+</section>
+
+<section class="section" id="all-jerseys">
+  <div class="section-head"><div><div class="eyebrow">GLOBAL FOOTBALL COLLECTION</div><h2>Club & Country Jerseys</h2><div class="sub">বিশ্বের জনপ্রিয় ক্লাব ও জাতীয় দলের জার্সি — নিজের পছন্দ বেছে নাও</div></div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px">
+    <a class="btn dark" style="margin:0;padding:11px 16px" href="#club-jerseys">CLUB TEAMS</a>
+    <a class="btn" style="margin:0;padding:11px 16px" href="#country-jerseys">COUNTRY TEAMS</a>
+  </div>
+  <div id="club-jerseys" style="margin:28px 0 18px"><div class="eyebrow">CLUB COLLECTION</div><h2 style="font-size:23px">Popular Club Jerseys</h2></div>
+  <div class="products">
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=700&q=80" alt="Barcelona jersey"></div><h3>FC Barcelona</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=700&q=80" alt="Real Madrid jersey"></div><h3>Real Madrid</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80" alt="Manchester United jersey"></div><h3>Manchester United</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=700&q=80" alt="Manchester City jersey"></div><h3>Manchester City</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=700&q=80" alt="Liverpool jersey"></div><h3>Liverpool</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=700&q=80" alt="Arsenal jersey"></div><h3>Arsenal</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=700&q=80" alt="Chelsea jersey"></div><h3>Chelsea</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80" alt="Tottenham jersey"></div><h3>Tottenham Hotspur</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=700&q=80" alt="Paris Saint-Germain jersey"></div><h3>Paris Saint-Germain</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=700&q=80" alt="Bayern Munich jersey"></div><h3>Bayern Munich</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=700&q=80" alt="Borussia Dortmund jersey"></div><h3>Borussia Dortmund</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80" alt="Inter Milan jersey"></div><h3>Inter Milan</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=700&q=80" alt="AC Milan jersey"></div><h3>AC Milan</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=700&q=80" alt="Juventus jersey"></div><h3>Juventus</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=700&q=80" alt="Atletico Madrid jersey"></div><h3>Atlético Madrid</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80" alt="Napoli jersey"></div><h3>Napoli</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+  </div>
+  <div id="country-jerseys" style="margin:42px 0 18px"><div class="eyebrow">NATIONAL TEAM COLLECTION</div><h2 style="font-size:23px">Popular Country Jerseys</h2></div>
+  <div class="products">
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=700&q=80" alt="Argentina jersey"></div><h3>Argentina</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=700&q=80" alt="Brazil jersey"></div><h3>Brazil</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=700&q=80" alt="France jersey"></div><h3>France</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80" alt="Germany jersey"></div><h3>Germany</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=700&q=80" alt="Portugal jersey"></div><h3>Portugal</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=700&q=80" alt="England jersey"></div><h3>England</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=700&q=80" alt="Spain jersey"></div><h3>Spain</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80" alt="Italy jersey"></div><h3>Italy</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=700&q=80" alt="Netherlands jersey"></div><h3>Netherlands</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=700&q=80" alt="Japan jersey"></div><h3>Japan</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=700&q=80" alt="Bangladesh jersey"></div><h3>Bangladesh</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+    <article class="product"><div class="photo"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80" alt="Morocco jersey"></div><h3>Morocco</h3><div class="price">জার্সির দাম জানতে যোগাযোগ করুন</div><a class="order" href="#checkout">ORDER / INQUIRE</a></article>
+  </div>
+  <p class="sub" style="margin-top:24px">আরও ক্লাব বা দেশের জার্সি চাইলে অর্ডারের সময় নাম জানাও। পছন্দের টিমের জার্সি সংগ্রহের অনুরোধ করা যাবে।</p>
+</section>
+
+<section class="section" id="products" style="background:#faf9f6">
+  <div class="section-head"><div><div class="eyebrow">SEL VOR PICKS</div><h2>Featured Products</h2><div class="sub">নতুন ও জনপ্রিয় পণ্য</div></div><a href="#contact" class="sub">View all →</a></div>
+  <div class="products" id="jerseys">
+    <article class="product"><div class="photo"><span class="tag">BEST SELLER</span><img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=700&q=80"></div><h3>Football Fan Jersey</h3><div class="price">৳ ৬৫০</div><a class="order" href="#checkout">ORDER NOW</a></article>
+    <article class="product" id="threepiece"><div class="photo"><span class="tag">NEW</span><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80"></div><h3>Elegant Three-Piece</h3><div class="price">৳ ১,২৫০</div><a class="order" href="#checkout">ORDER NOW</a></article>
+    <article class="product" id="winter"><div class="photo"><span class="tag">WINTER EDIT</span><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80"></div><h3>Classic Winter Jacket</h3><div class="price">৳ ১,৮৫০</div><a class="order" href="#checkout">ORDER NOW</a></article>
+    <article class="product"><div class="photo"><span class="tag">TRENDING</span><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80"></div><h3>Essential Hoodie</h3><div class="price">৳ ৯৫০</div><a class="order" href="#checkout">ORDER NOW</a></article>
+  </div>
+</section>
+<section class="banner">
+  <div><div class="eyebrow">COLD DAYS, COOL LOOKS</div><h2>Winter Collection 2026</h2><p>Stay warm. Look sharp. Shop jackets and hoodies from Selvor Wear.</p></div>
+  <a class="btn" href="#winter">SHOP WINTER WEAR</a>
+</section>
+
+<section class="section" id="checkout" style="background:#f7f5f0">
+  <div class="section-head"><div><div class="eyebrow">SECURE CHECKOUT</div><h2>Payment & Order</h2><div class="sub">অর্ডার ও পেমেন্টের পদ্ধতি বেছে নাও</div></div></div>
+  <div style="max-width:680px;background:#fff;padding:25px;border:1px solid #e8e4dc">
+    <form id="checkoutForm">
+      <label style="display:block;font-size:12px;font-weight:bold;margin:12px 0 6px">তোমার নাম</label>
+      <input required name="customer" placeholder="নাম লিখো" style="width:100%;padding:13px;border:1px solid #ddd">
+      <label style="display:block;font-size:12px;font-weight:bold;margin:12px 0 6px">মোবাইল নম্বর</label>
+      <input required name="phone" type="tel" placeholder="01XXXXXXXXX" style="width:100%;padding:13px;border:1px solid #ddd">
+      <label style="display:block;font-size:12px;font-weight:bold;margin:12px 0 6px">ডেলিভারি ঠিকানা</label>
+      <textarea required name="address" placeholder="সম্পূর্ণ ঠিকানা" style="width:100%;padding:13px;border:1px solid #ddd;min-height:85px"></textarea>
+      <label style="display:block;font-size:12px;font-weight:bold;margin:12px 0 6px">পণ্য / টিম / সাইজ</label>
+      <input required name="item" placeholder="যেমন: Barcelona Jersey, Size M" style="width:100%;padding:13px;border:1px solid #ddd">
+      <label style="display:block;font-size:12px;font-weight:bold;margin:12px 0 6px">পেমেন্ট পদ্ধতি</label>
+      <select required name="payment" style="width:100%;padding:13px;border:1px solid #ddd">
+        <option value="">পেমেন্ট পদ্ধতি বেছে নাও</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Cash on Delivery</option>
+      </select>
+      <p class="sub" style="margin-top:12px">bKash / Nagad / Rocket-এর অনলাইন পেমেন্ট চালু করতে মার্চেন্ট অ্যাকাউন্ট ও সার্ভার API সংযোগ প্রয়োজন।</p>
+      <button class="btn dark" type="submit">SUBMIT ORDER</button>
+      <p id="checkoutMessage" class="sub" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="admin">
+  <div class="section-head"><div><div class="eyebrow">SELVOR WEAR CONTROL CENTER</div><h2>Admin Panel</h2><div class="sub">শুধু অনুমোদিত অ্যাডমিনের জন্য</div></div></div>
+  <div style="background:#171717;color:white;padding:24px;max-width:850px">
+    <div style="display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center">
+      <div><div style="font-size:11px;color:#d6b56d;letter-spacing:2px">ADMIN ACCOUNT</div><h3 style="margin:8px 0">SELVOR WEAR ADMIN</h3><div style="color:#bbb;font-size:13px">razzajkraj@gmail.com</div></div>
+      <span style="font-size:11px;border:1px solid #777;padding:8px 12px">SECURE LOGIN REQUIRED</span>
+    </div>
+    <form id="adminLogin" style="margin-top:22px;max-width:430px">
+      <label style="display:block;font-size:12px;margin-bottom:6px">Admin Gmail</label>
+      <input name="email" type="email" required placeholder="Admin email" value="razzajkraj@gmail.com" style="width:100%;padding:12px;margin-bottom:12px">
+      <label style="display:block;font-size:12px;margin-bottom:6px">Password</label>
+      <input name="password" type="password" required placeholder="Enter admin password" style="width:100%;padding:12px">
+      <button class="btn" type="submit">ADMIN LOGIN</button>
+      <p id="adminMessage" style="color:#e5c77e;font-size:12px;line-height:1.6" aria-live="polite">নিরাপদ লগইন চালু করতে সার্ভার-সাইড authentication সেটআপ করতে হবে। পাসওয়ার্ড এই HTML ফাইলে রাখা হয়নি।</p>
+    </form>
+  </div>
+  <div id="adminDashboard" style="display:none;margin-top:25px">
+    <div class="eyebrow">STORE OVERVIEW</div><h2>Dashboard</h2>
+    <div class="categories" style="margin:20px 0">
+      <div style="background:#f7f5f0;padding:20px"><div class="sub">Total Orders</div><h2 id="statOrders">0</h2></div>
+      <div style="background:#f7f5f0;padding:20px"><div class="sub">Products</div><h2 id="statProducts">0</h2></div>
+      <div style="background:#f7f5f0;padding:20px"><div class="sub">Pending Orders</div><h2 id="statPending">0</h2></div>
+      <div style="background:#f7f5f0;padding:20px"><div class="sub">Sales Total</div><h2 id="statSales">৳0</h2></div>
+    </div>
+    <h3>All Orders</h3><div id="adminOrders" class="sub">সার্ভার থেকে অর্ডারের তালিকা লোড হবে।</div>
+    <h3 style="margin-top:28px">Product List</h3><div id="adminProducts" class="sub">সার্ভার থেকে পণ্যের তালিকা লোড হবে।</div>
+  </div>
+</section>
+<script>
+(() => {
+  const checkout = document.getElementById('checkoutForm');
+  const checkoutMessage = document.getElementById('checkoutMessage');
+  checkout.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(checkout).entries());
+    checkoutMessage.textContent = 'অর্ডার পাঠানো হচ্ছে...';
+    try {
+      const response = await fetch('/api/orders', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(data)
+      });
+      if (!response.ok) throw new Error('API unavailable');
+      const result = await response.json();
+      checkoutMessage.textContent = result.message || 'অর্ডার গ্রহণ করা হয়েছে।';
+      checkout.reset();
+    } catch (error) {
+      checkoutMessage.textContent = 'অর্ডার এখনো জমা হয়নি। লাইভ অর্ডার নিতে /api/orders backend চালু করতে হবে।';
+    }
+  });
+
+  const login = document.getElementById('adminLogin');
+  const adminMessage = document.getElementById('adminMessage');
+  login.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const credentials = Object.fromEntries(new FormData(login).entries());
+    adminMessage.textContent = 'নিরাপদ সার্ভারে যাচাই করা হচ্ছে...';
+    try {
+      const response = await fetch('/api/admin/login', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(credentials), credentials: 'include'
+      });
+      if (!response.ok) throw new Error('Login failed');
+      const dashboard = await fetch('/api/admin/dashboard', {credentials:'include'});
+      if (!dashboard.ok) throw new Error('Dashboard unavailable');
+      const data = await dashboard.json();
+      document.getElementById('adminDashboard').style.display = 'block';
+      document.getElementById('statOrders').textContent = data.totalOrders ?? 0;
+      document.getElementById('statProducts').textContent = data.totalProducts ?? 0;
+      document.getElementById('statPending').textContent = data.pendingOrders ?? 0;
+      document.getElementById('statSales').textContent = '৳' + (data.totalSales ?? 0);
+      document.getElementById('adminOrders').textContent = JSON.stringify(data.orders ?? [], null, 2);
+      document.getElementById('adminProducts').textContent = JSON.stringify(data.products ?? [], null, 2);
+      adminMessage.textContent = 'Login successful.';
+    } catch (error) {
+      adminMessage.textContent = 'লগইন সার্ভার এখনো সংযুক্ত নয়। লাইভ করতে backend, database ও secure authentication প্রয়োজন।';
+    }
+  });
+})();
+</script>
+
+<footer id="contact">
+  <div class="footgrid">
+    <div><a class="logo" href="#">SELVOR <span>WEAR.</span></a><p>Wear your confidence. Discover jerseys, three-piece collections and winter fashion.</p></div>
+    <div><h3>QUICK LINKS</h3><p><a href="#all-jerseys">All Club & Country Jerseys</a><br><a href="#threepiece">Three-Piece</a><br><a href="#winter">Jackets & Hoodies</a></p></div>
+    <div><h3>CONTACT & ORDER</h3><p>WhatsApp: +8801XXXXXXXXX<br>Facebook: Selvor Wear<br>Bangladesh</p></div>
+  </div>
+  <div class="copyright">© 2026 SELVOR WEAR. ALL RIGHTS RESERVED.</div>
+</footer>
+</body>
+</html>
