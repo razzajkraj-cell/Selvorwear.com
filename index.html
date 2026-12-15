@@ -154,7 +154,15 @@ footer{background:#111;color:#fff;padding:48px 7% 22px}.footgrid{display:grid;gr
     </div>
     <h3>All Orders</h3><div id="adminOrders" class="sub">সার্ভার থেকে অর্ডারের তালিকা লোড হবে।</div>
     <h3 style="margin-top:28px">Product List</h3><div id="adminProducts" class="sub">সার্ভার থেকে পণ্যের তালিকা লোড হবে।</div>
-  </div>
+  </div><section id="password-reset" style="display:none; padding:20px;">
+  <h2>Reset Admin Password</h2>
+  <form id="passwordResetForm">
+    <input type="password" id="newPassword" placeholder="New Password" required minlength="8">
+    <input type="password" id="confirmPassword" placeholder="Confirm Password" required minlength="8">
+    <button type="submit">Update Password</button>
+    <p id="passwordResetMessage"></p>
+  </form>
+</section>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -166,7 +174,47 @@ footer{background:#111;color:#fff;padding:48px 7% 22px}.footgrid{display:grid;gr
     SUPABASE_URL,
     SUPABASE_KEY
   );
+// PASSWORD RESET SYSTEM
+const resetSection = document.getElementById('password-reset');
+const resetForm = document.getElementById('passwordResetForm');
+const resetMessage = document.getElementById('passwordResetMessage');
 
+// Detect password recovery link
+db.auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY' && session) {
+        resetSection.style.display = 'block';
+        resetSection.scrollIntoView({ behavior: 'smooth' });
+    }
+});
+
+// Update new password
+resetForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const password = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if (password !== confirmPassword) {
+        resetMessage.textContent = 'Passwords do not match!';
+        return;
+    }
+
+    if (password.length < 8) {
+        resetMessage.textContent = 'Password must be at least 8 characters!';
+        return;
+    }
+
+    const { error } = await db.auth.updateUser({
+        password: password
+    });
+
+    if (error) {
+        resetMessage.textContent = error.message;
+    } else {
+        resetMessage.textContent = 'Password updated successfully! You can now log in.';
+        resetForm.reset();
+    }
+});
   const checkout = document.getElementById('checkoutForm');
   const checkoutMessage = document.getElementById('checkoutMessage');
   const login = document.getElementById('adminLogin');
